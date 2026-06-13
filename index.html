@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartoon Color Guess</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-light is-menu">
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <div class="easter-layer" aria-hidden="true">
+    <span>ZEYN</span>
+    <span>XENNY</span>
+    <span>ZEYN</span>
+  </div>
+
+  <section class="start-screen" id="startScreen" aria-label="Start screen">
+    <div class="start-card">
+      <span class="brand-pill">Cartoon Guess</span>
+      <h1 data-i18n="title">Çizgi Film Renk Tahmini</h1>
+      <p data-i18n="intro">Karakteri gör, sorulan saç, ten, kıyafet veya detay rengini tahmin et.</p>
+      <div class="start-actions">
+        <button class="primary-btn big" id="playBtn" type="button" data-i18n="play">Oyna</button>
+        <button class="ghost-btn big" id="openSettingsStart" type="button" data-i18n="settings">Ayarlar</button>
+      </div>
+    </div>
+    <p class="zeyn-line" aria-label="zeyn tribute">
+      <span>z</span><span>e</span><span>y</span><span>n</span><span>'</span><span>e</span>
+      <span>&nbsp;</span>
+      <span>g</span><span>ö</span><span>n</span><span>d</span><span>e</span><span>r</span><span>m</span><span>e</span>
+    </p>
+  </section>
+
+  <div class="shell" id="gameShell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <div>
+          <h1 data-i18n="title">Çizgi Film Renk Tahmini</h1>
+          <p data-i18n="subtitle">Karakteri tanı, sorulan renk tonunu seç.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <section class="stats" aria-label="Game stats">
+          <div>
+            <span data-i18n="score">Skor</span>
+            <strong id="score">0</strong>
+          </div>
+          <div>
+            <span data-i18n="streak">Seri</span>
+            <strong id="streak">0</strong>
+          </div>
+          <div>
+            <span data-i18n="round">Tur</span>
+            <strong id="round">1</strong>
+          </div>
+        </section>
+        <button class="icon-btn" id="openSettingsGame" type="button" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <aside class="character-panel">
+        <div class="panel-head">
+          <span class="tag" id="universe">Universe</span>
+          <button class="icon-btn" id="hintBtn" type="button" aria-label="Hint" title="Hint">?</button>
+        </div>
+
+        <section class="poster" aria-label="Character image">
+          <img class="character-img" id="characterImage" src="" alt="">
+          <div class="character-fallback" id="characterFallback" aria-hidden="true">CG</div>
+          <div class="image-glow" aria-hidden="true"></div>
+        </section>
+
+        <div class="identity">
+          <span id="roleLabel">Character</span>
+          <h2 id="characterName">-</h2>
+        </div>
+
+        <section class="answer-strip" id="answerStrip" aria-label="Correct answers">
+          <div class="answer-item">
+            <i id="hairDot"></i>
+            <span data-i18n="hairColor">Saç rengi</span>
+            <strong id="hairAnswer">-</strong>
+          </div>
+          <div class="answer-item text-answer">
+            <i id="hairShapeDot"></i>
+            <span data-i18n="hairShape">Saç şekli</span>
+            <strong id="hairShapeAnswer">-</strong>
+          </div>
+          <div class="answer-item">
+            <i id="skinDot"></i>
+            <span data-i18n="skinColor">Ten/Gövde</span>
+            <strong id="skinAnswer">-</strong>
+          </div>
+          <div class="answer-item">
+            <i id="outfitDot"></i>
+            <span data-i18n="outfitColor">Kıyafet rengi</span>
+            <strong id="outfitAnswer">-</strong>
+          </div>
+          <div class="answer-item text-answer">
+            <i id="outfitShapeDot"></i>
+            <span data-i18n="outfitShape">Kıyafet tipi</span>
+            <strong id="outfitShapeAnswer">-</strong>
+          </div>
+          <div class="answer-item">
+            <i id="accessoryDot"></i>
+            <span data-i18n="accessoryColor">Detay rengi</span>
+            <strong id="accessoryAnswer">-</strong>
+          </div>
+        </section>
+      </aside>
+
+      <section class="quiz-panel">
+        <div class="quiz-top">
+          <div>
+            <span class="eyebrow" id="modeLabel">Karışık Mod</span>
+            <h3 id="questionText">Soru yükleniyor</h3>
+          </div>
+          <div class="progress">
+            <span id="progressLabel">1 / 10</span>
+            <div><i id="progressBar"></i></div>
+          </div>
+        </div>
+
+        <div class="choices" id="choices" aria-label="Answer choices"></div>
+
+        <div class="feedback" id="feedback" role="status"></div>
+
+        <div class="toolbar">
+          <div class="round-actions">
+            <button class="ghost-btn" id="revealBtn" type="button" data-i18n="reveal">Cevabı Aç</button>
+            <button class="primary-btn" id="nextBtn" type="button" data-i18n="next">Sonraki</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="zeyn-line footer-zeyn" aria-label="zeyn tribute">
+      <span>z</span><span>e</span><span>y</span><span>n</span><span>'</span><span>e</span>
+      <span>&nbsp;</span>
+      <span>g</span><span>ö</span><span>n</span><span>d</span><span>e</span><span>r</span><span>m</span><span>e</span>
+    </p>
+  </div>
+
+  <dialog class="settings-modal" id="settingsModal">
+    <form method="dialog" class="settings-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" data-i18n="settings">Ayarlar</span>
+          <h2 data-i18n="settingsTitle">Oyun tercihleri</h2>
+        </div>
+        <button class="icon-btn" value="close" type="submit" aria-label="Close">×</button>
+      </div>
+
+      <label class="setting-row">
+        <span data-i18n="language">Dil</span>
+        <select id="languageSelect">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
+
+      <div class="setting-row">
+        <span data-i18n="background">Arkaplan</span>
+        <div class="segmented" id="themeSelect">
+          <button type="button" data-theme-choice="light" data-i18n="light">Beyaz</button>
+          <button type="button" data-theme-choice="dark" data-i18n="dark">Siyah</button>
+        </div>
+      </div>
+
+      <button class="primary-btn full" value="close" type="submit" data-i18n="save">Kaydet</button>
+    </form>
+  </dialog>
+
+  <a class="creator-badge" href="https://github.com/CMMDX256" target="_blank" rel="noreferrer" aria-label="GitHub CMMDX256">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.6 2.1 2.8 1.5.1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+    </svg>
+    <span>BY CMMDX256</span>
+  </a>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
